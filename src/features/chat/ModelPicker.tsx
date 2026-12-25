@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { useParams } from 'react-router-dom';
+import { useMatch } from 'react-router-dom';
 import {
   Brain,
   Check,
@@ -63,7 +63,10 @@ export function ModelPicker() {
   const open = useUiStore((state) => state.modelPickerOpen);
   const target = useUiStore((state) => state.modelPickerTarget);
   const close = useUiStore((state) => state.closeModelPicker);
-  const { chatId } = useParams<{ chatId: string }>();
+  // ModelPicker рендерится в App вне <Routes>, поэтому useParams здесь всегда пуст.
+  // Берём chatId из текущего маршрута через useMatch (работает в любом месте внутри Router).
+  const chatMatch = useMatch('/chat/:chatId');
+  const chatId = chatMatch?.params.chatId;
 
   const freeModels = useModelsStore((state) => state.freeModels);
   const paidModels = useModelsStore((state) => state.paidModels);
